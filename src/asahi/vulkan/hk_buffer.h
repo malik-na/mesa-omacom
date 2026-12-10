@@ -56,6 +56,11 @@ struct hk_buffer {
     * HK_ALIAS_CAUSE_SPARSE unconditionally at creation. */
    bool sparse_alias_tracked;
    struct hk_sparse_va_table sparse_va_table;
+
+   /** Handle types from VkExternalMemoryBufferCreateInfo at creation:
+    * a buffer whose memory can leave the process never takes the cached
+    * weights type, which hk_AllocateMemory refuses exportable handles on. */
+   VkExternalMemoryHandleTypeFlags external_handle_types;
 };
 
 static inline bool
