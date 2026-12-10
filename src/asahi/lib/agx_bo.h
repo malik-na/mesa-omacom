@@ -55,6 +55,11 @@ enum agx_bo_flags {
     * from dev->live_bo_size_counter. Stripped before BO-cache lookup and
     * allocation so cache reuse between counted and uncounted BOs stays intact. */
    AGX_BO_UNCOUNTED = 1 << 9,
+
+   /* Bind this BO's GPU mappings with DRM_ASAHI_BIND_CACHED: cacheable GPU
+    * translation entries. Only for memory the CPU never writes after the
+    * first GPU read — the GPU-side cache does not snoop CPU stores. */
+   AGX_BO_CACHED = 1 << 10,
 };
 
 enum agx_va_flags {
