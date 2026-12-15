@@ -1900,6 +1900,8 @@ hk_flush_bind(struct hk_bind_builder *b)
       uint32_t bind_flags = DRM_ASAHI_BIND_READ | DRM_ASAHI_BIND_WRITE;
       if (b->dev->dev.aurora_v2 && (b->mem->bo->flags & AGX_BO_GPU_CACHED))
          bind_flags |= AGX_BIND_CACHED;
+      if (b->mem->bo->flags & AGX_BO_CACHED)
+         bind_flags |= DRM_ASAHI_BIND_CACHED;
       op = (struct drm_asahi_gem_bind_op){
          .handle = b->mem->bo->uapi_handle,
          .flags = bind_flags,
